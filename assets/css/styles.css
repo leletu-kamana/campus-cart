@@ -3479,7 +3479,7 @@ main .flex > a[class*="rounded-full"] {
 /* Begins the rule block for the selector or at-rule shown above. */
 #panel-used .cc-shop-carousel:focus-visible {
 	/* Sets the outline value that controls this element's visual style, sizing or layout behaviour. */
-	outline: 3px solid #ffd23f;
+	outline: 3px solid #8f6800;
 	/* Sets the outline offset value that controls this element's visual style, sizing or layout behaviour. */
 	outline-offset: 4px;
 	/* Closes the current CSS rule or responsive block. */
@@ -3572,7 +3572,7 @@ main .flex > a[class*="rounded-full"] {
 /* Begins the rule block for the selector or at-rule shown above. */
 .cc-shop-carousel-arrow:focus-visible {
 	/* Sets the outline value that controls this element's visual style, sizing or layout behaviour. */
-	outline: 3px solid #ffd23f;
+	outline: 3px solid #8f6800;
 	/* Sets the outline offset value that controls this element's visual style, sizing or layout behaviour. */
 	outline-offset: 3px;
 	/* Closes the current CSS rule or responsive block. */
@@ -4550,7 +4550,7 @@ summary {
 /* Begins the rule block for the selector or at-rule shown above. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
 	/* Sets the outline value that controls this element's visual style, sizing or layout behaviour. */
-	outline: 3px solid #d49f00;
+	outline: 3px solid #8f6800;
 	/* Sets the outline offset value that controls this element's visual style, sizing or layout behaviour. */
 	outline-offset: 3px;
 	/* Closes the current CSS rule or responsive block. */
@@ -5769,7 +5769,7 @@ object {
 /* Keyboard users receive a clear focus indicator on controls
    across desktop, tablet and mobile input methods. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid #d69e00;
+  outline: 3px solid #8f6800;
   outline-offset: 3px;
 }
 
@@ -5803,7 +5803,7 @@ object {
 
 /* Gives keyboard users a clear focus indicator when they reach the floating control. */
 #toTop:focus-visible {
-  outline: 3px solid #ffd23f;
+  outline: 3px solid #8f6800;
   outline-offset: 4px;
 }
 
@@ -6529,7 +6529,7 @@ main fieldset :is(input, select, textarea) {
 }
 
 .cc-marquee-control:focus-visible {
-	outline: 3px solid #ffd23f;
+	outline: 3px solid #8f6800;
 	outline-offset: 2px;
 }
 
