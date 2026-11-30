@@ -99,6 +99,13 @@ h4 {
 		min-height: 44px;
 	}
 
+	/* Keep icon-only cart and order removal actions at least 44px square on touch screens. */
+	#cartItems button[data-remove],
+	#order button[data-remove] {
+		min-width: 44px;
+		min-height: 44px;
+	}
+
 	/* Keep the brand and desktop navigation links at least 44px tall. */
 	#siteHeader > div:first-child > a:first-child,
 	header nav[aria-label="Main navigation"] > a {
