@@ -449,6 +449,12 @@
     if (!navToggle || !mobileMenu) return;
     mobileMenu.classList.toggle('hidden', !open);
     navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    // Move keyboard focus into the menu when it opens.
+    if (open) {
+      const firstLink = mobileMenu.querySelector('a[href]');
+      if (firstLink) firstLink.focus();
+    }
     // Checks the condition before executing the following branch.
     if (navIcon) navIcon.src = open ? ICON_CLOSE : ICON_MENU;
   }
