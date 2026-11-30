@@ -91,9 +91,17 @@ h4 {
 		min-height: 44px;
 	}
 
-	/* Keep compact header icon controls at least 44px wide. */
-	#siteHeader button {
+	/* Keep icon-only header and footer links large enough to tap. */
+	#siteHeader a[aria-label],
+	footer a[aria-label] {
 		min-width: 44px;
+		min-height: 44px;
+	}
+
+	/* Keep the brand and desktop navigation links at least 44px tall. */
+	#siteHeader > div:first-child > a:first-child,
+	header nav[aria-label="Main navigation"] > a {
+		min-height: 44px;
 	}
 }
 
