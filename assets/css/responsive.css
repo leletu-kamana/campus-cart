@@ -92,6 +92,7 @@ h4 {
 	}
 
 	/* Keep icon-only header and footer links large enough to tap. */
+	#siteHeader button,
 	#siteHeader a[aria-label],
 	footer a[aria-label] {
 		min-width: 44px;
