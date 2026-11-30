@@ -191,8 +191,15 @@ h4 {
 		padding: 0.4rem;
 	}
 
+	/* Keep product names and descriptions readable on narrow phones. */
 	#home-recent-products-grid h3 {
-		font-size: 0.65rem;
+		font-size: 0.75rem;
+		line-height: 1.3;
+	}
+
+	#home-recent-products-grid p {
+		font-size: 0.7rem;
+		line-height: 1.4;
 	}
 }
 
@@ -713,6 +720,7 @@ main iframe {
 	}
 
 	#home-recent-products-grid h3 {
-		font-size: 0.7rem;
+		font-size: 0.75rem;
+		line-height: 1.3;
 	}
 }
