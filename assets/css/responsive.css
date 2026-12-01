@@ -91,6 +91,12 @@ h4 {
 		min-height: 44px;
 	}
 
+	/* Keep homepage product-card add buttons at least 44px square on touch screens. */
+	#home-recent-products-grid [data-add-to-cart] {
+		min-width: 44px;
+		min-height: 44px;
+	}
+
 	/* Keep icon-only header and footer links large enough to tap. */
 	#siteHeader button,
 	#siteHeader a[aria-label],
