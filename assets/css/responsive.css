@@ -724,3 +724,39 @@ main iframe {
 		line-height: 1.3;
 	}
 }
+
+/* Keep catalogue cards readable and easy to scan on narrow phones. */
+@media (max-width: 390px) {
+	#deals-results > article {
+		padding: 0.625rem;
+	}
+
+	/* Give the product name the full card width instead of squeezing it beside the price. */
+	#deals-results > article > div:nth-child(2) > div:first-child {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+	}
+
+	#deals-results h3 {
+		font-size: 0.75rem;
+		line-height: 1.3;
+	}
+
+	#deals-results p {
+		font-size: 0.6875rem;
+		line-height: 1.4;
+	}
+
+	#deals-results [data-add] {
+		padding-inline: 0.625rem;
+		font-size: 0.75rem;
+		line-height: 1.25;
+	}
+
+	#deals-results [data-quickview] {
+		padding-inline: 0.5rem;
+		font-size: 0.6875rem;
+		line-height: 1.25;
+	}
+}
