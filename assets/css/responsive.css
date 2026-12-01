@@ -87,38 +87,24 @@ h4 {
 	button,
 	select,
 	input,
-	[role="button"] {
+	[role="button"],
+	a[aria-label] {
 		min-height: 44px;
 	}
 
-	/* Keep homepage product-card add buttons at least 44px square on touch screens. */
-	#home-recent-products-grid [data-add-to-cart] {
+	/* Keep icon-only and scripted action controls at least 44px square on touch screens. */
+	button,
+	[role="button"],
+	a[aria-label] {
 		min-width: 44px;
-		min-height: 44px;
 	}
 
-	/* Keep icon-only header and footer links large enough to tap. */
-	#siteHeader button,
-	#siteHeader a[aria-label],
-	footer a[aria-label] {
-		min-width: 44px;
-		min-height: 44px;
-	}
-
-	/* Keep icon-only cart and order removal actions at least 44px square on touch screens. */
-	#cartItems button[data-remove],
-	#order button[data-remove] {
-		min-width: 44px;
-		min-height: 44px;
-	}
-
-	/* Keep the brand and desktop navigation links at least 44px tall. */
+	/* Keep the brand and primary navigation links comfortably tappable. */
 	#siteHeader > div:first-child > a:first-child,
 	header nav[aria-label="Main navigation"] > a {
 		min-height: 44px;
 	}
 }
-
 /* Small phones: tighten the page padding a little */
 @media (max-width: 480px) {
 	section {
