@@ -19,6 +19,8 @@
 :root {
 	/* Sets the   yellow soft value that controls this element's visual style, sizing or layout behaviour. */
 	--yellow-soft: #fff7d6;
+	/* Darker terracotta maintains WCAG AA contrast on white and light-tint surfaces. */
+	--terracotta: #ad4824;
 	/* Sets the   ease value that controls this element's visual style, sizing or layout behaviour. */
 	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 	/* Sets the   danger value that controls this element's visual style, sizing or layout behaviour. */
@@ -1028,9 +1030,9 @@ body.lightbox-open {
 /* Begins the rule block for the selector or at-rule shown above. */
 .modal .badge-used {
 	/* Sets the element's background appearance. */
-	background: rgb(194 87 47 / 0.15);
+	background: rgb(173 72 36 / 0.15);
 	/* Sets the foreground text or icon colour. */
-	color: #c2572f;
+	color: var(--terracotta);
 	/* Closes the current CSS rule or responsive block. */
 }
 /* Begins the rule block for the selector or at-rule shown above. */

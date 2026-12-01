@@ -1373,7 +1373,7 @@
 		border-color: oklab(23.2955% -0.00604314 -0.0695305/.25);
 	}
 	.border-\[\#c2572f\]\/25 {
-		border-color: oklab(58.4961% 0.113017 0.0950583/.25);
+		border-color: rgb(173 72 36 / 0.25);
 	}
 	.border-\[\#e6b300\] {
 		border-color: #e6b300;
@@ -1478,10 +1478,10 @@
 		background-color: #09122e;
 	}
 	.bg-\[\#c2572f\] {
-		background-color: #c2572f;
+		background-color: var(--terracotta);
 	}
 	.bg-\[\#c2572f\]\/15 {
-		background-color: oklab(58.4961% 0.113017 0.0950583/.15);
+		background-color: rgb(173 72 36 / 0.15);
 	}
 	.bg-\[\#e6b300\] {
 		background-color: #e6b300;
@@ -2020,10 +2020,10 @@
 		color: #9a7600;
 	}
 	.text-\[\#c2572f\] {
-		color: #c2572f;
+		color: var(--terracotta);
 	}
 	.text-\[\#c2572f\]\/20 {
-		color: oklab(58.4961% 0.113017 0.0950583/.2);
+		color: rgb(173 72 36 / 0.20);
 	}
 	.text-\[\#c99700\] {
 		color: #8f6800;
