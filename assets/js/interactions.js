@@ -28,6 +28,13 @@
   const cartButton = $('#cartButton');
   const cartItemsEl = $('#cartItems');
   const cartTotalEl = $('#cartTotal');
+  const cartCloseButton = cartDrawer ? cartDrawer.querySelector('button[data-cart-close]') : null;
+  const getCartFocusable = () => {
+    if (!cartDrawer) return [];
+    return Array.from(cartDrawer.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter((element) => element.getClientRects().length > 0 && element.getAttribute('aria-hidden') !== 'true');
+  };
 
   // undefined
   function renderCart() {
@@ -63,10 +70,24 @@
     if (cartTotalEl) cartTotalEl.textContent = formatRand(CC.cartTotal());
   }
 
-  // undefined
-  function openCart() { cartDrawer.classList.remove('hidden'); document.body.style.overflow = 'hidden'; if (cartButton) cartButton.setAttribute('aria-expanded', 'true'); }
-  // undefined
-  function closeCart() { cartDrawer.classList.add('hidden'); document.body.style.overflow = ''; if (cartButton) cartButton.setAttribute('aria-expanded', 'false'); }
+  // Move focus into the modal drawer and return it to the trigger when the drawer closes.
+  function openCart() {
+    cartDrawer.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if (cartButton) cartButton.setAttribute('aria-expanded', 'true');
+    const initialFocus = cartCloseButton || getCartFocusable()[0];
+    if (initialFocus) initialFocus.focus();
+  }
+
+  function closeCart() {
+    const wasOpen = !cartDrawer.classList.contains('hidden');
+    cartDrawer.classList.add('hidden');
+    document.body.style.overflow = '';
+    if (cartButton) {
+      cartButton.setAttribute('aria-expanded', 'false');
+      if (wasOpen) cartButton.focus();
+    }
+  }
 
   // undefined
   if (cartDrawer) {
@@ -84,9 +105,32 @@
     if (cartButton) cartButton.addEventListener('click', openCart);
     // undefined
     $$('[data-cart-close]').forEach((el) => el.addEventListener('click', closeCart));
-    // undefined
+    // Keep keyboard focus inside the modal while it is open; Escape closes and restores focus.
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !cartDrawer.classList.contains('hidden')) closeCart();
+      if (cartDrawer.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCart();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const focusable = getCartFocusable();
+      if (!focusable.length) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const focusOutside = !cartDrawer.contains(document.activeElement);
+
+      if (e.shiftKey && (document.activeElement === first || focusOutside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || focusOutside)) {
+        e.preventDefault();
+        first.focus();
+      }
     });
     // undefined
     document.addEventListener('cc-cart-change', renderCart);
